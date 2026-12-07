@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KampusMart – Login Administrator</title>
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .admin-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+      vertical-align: middle;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .admin-card {
+      max-width: 420px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2.2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border: 1px solid #e2e8f0;
+    }
+    .admin-card h2 {
+      margin: 0.5rem 0 0.2rem;
+      font-size: 1.4rem;
+      color: #1e293b;
+    }
+    .admin-card p.sub {
+      color: #64748b;
+      font-size: 0.88rem;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="ah">
+    <span class="logo">
+      <i>K</i>
+      KampusMart <span class="admin-badge">Admin System</span>
+    </span>
+  </header>
+
+  <main id="app">
+    <div class="admin-card">
+      <p class="eb" style="color: #6366f1;">PORTAL KHUSUS PENGELOLA</p>
+      <h2>Login Administrator</h2>
+      <p class="sub">Masuk untuk mengakses verifikasi toko ormawa, moderasi ulasan, dan pantauan transaksi kampus.</p>
+
+      <form id="adminForm" class="fm" onsubmit="loginAdmin(event)">
+        <label for="adminUser">Akun Admin / ID Biro</label>
+        <input id="adminUser" type="text" placeholder="u-admin atau NIM 00000" autocomplete="username" required>
+
+        <label for="adminPass">Kata Sandi</label>
+        <input id="adminPass" type="password" placeholder="Masukkan kata sandi admin" autocomplete="current-password" required>
+
+        <div id="adminErr" class="err" style="display: none;" role="alert"></div>
+
+        <button id="btnSubmit" class="go" type="submit">Masuk ke Panel Admin</button>
+        <div style="text-align: center; margin-top: 1rem;">
+          <a href="index.html" class="lnk" style="display: inline-block;">← Kembali ke Beranda Utama</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    async function loginAdmin(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('adminErr');
+      const btn = document.getElementById('btnSubmit');
+      errBox.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Memverifikasi...';
+
+      const nim = document.getElementById('adminUser').value.trim();
+      const sandi = document.getElementById('adminPass').value;
+
+      try {
+        const res = await API.login({ role: 'admin', nim, sandi });
+        if (!res.ok) {
+          errBox.textContent = res.msg || 'Gagal masuk sebagai administrator.';
+          errBox.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Masuk ke Panel Admin';
+          return;
+        }
+
+        const user = await API.session();
+        if (user && user.role === 'admin') {
+          location.href = 'admin.html';
+        } else {
+          errBox.textContent = 'Akses ditolak: Akun ini tidak memiliki hak administrator.';
+          errBox.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Masuk ke Panel Admin';
+        }
+      } catch (err) {
+        errBox.textContent = 'Terjadi kesalahan sistem saat mencoba login.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Masuk ke Panel Admin';
+      }
+    }
+
+    // Cek jika sudah login sebagai admin
+    (async () => {
+      const u = await API.session();
+      if (u && u.role === 'admin') {
+        location.replace('admin.html');
+      }
+    })();
+  </script>
+</body>
+</html>

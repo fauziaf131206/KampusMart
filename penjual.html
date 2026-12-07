@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KampusMart – Workspace Penjual</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Workspace Layout Khusus Penjual */
+    body[data-page="penjual"] {
+      background: #f8fafc;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .seller-navbar {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .seller-navbar .inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .seller-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #4f46e5;
+    }
+    .seller-brand i {
+      background: #4f46e5;
+      color: #fff;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      font-style: normal;
+      font-size: 16px;
+    }
+    .seller-tag {
+      background: #e0e7ff;
+      color: #4338ca;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .seller-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .btn-katalog {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+    .btn-katalog:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* Layout Workspace: Sidebar + Konten */
+    .workspace-wrap {
+      max-width: 1400px;
+      width: 100%;
+      margin: 1.5rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1.75rem;
+      align-items: start;
+      flex: 1;
+    }
+    @media (max-width: 900px) {
+      .workspace-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar Bersih */
+    .seller-sidebar {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+    .store-badge-card {
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .store-badge-card h2 {
+      font-size: 1.1rem;
+      margin: 0.4rem 0 0.1rem;
+      color: #0f172a;
+    }
+    .store-badge-card small {
+      color: #64748b;
+      font-size: 0.8rem;
+      line-height: 1.3;
+    }
+    .side-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .side-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all 0.15s;
+    }
+    .side-item:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .side-item.active {
+      background: #4f46e5;
+      color: #fff;
+    }
+    .side-item svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Panel Konten Utama */
+    .workspace-main {
+      min-width: 0;
+    }
+    .tab-section {
+      display: none;
+    }
+    .tab-section.active {
+      display: block;
+    }
+    .panel-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      margin-bottom: 1.5rem;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .panel-header h2 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    /* Stat Cards Ringkasan */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+    .stat-box small {
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.6rem;
+      margin-top: 0.25rem;
+      color: #0f172a;
+    }
+
+    /* Tabel Bersih & Responsif */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #f1f5f9;
+      border-radius: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    table.data-table th {
+      background: #f8fafc;
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      color: #475569;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    table.data-table tr:hover td {
+      background: #fafafa;
+    }
+
+    /* 4 Tahap Status Badge */
+    .st-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .st-Menunggu-Konfirmasi, .st-Menunggu-Verifikasi-Bayar {
+      background: #fef3c7;
+      color: #b45309;
+    }
+    .st-Diproses {
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+    .st-Siap-Diambil {
+      background: #cffafe;
+      color: #0e7490;
+    }
+    .st-Selesai {
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .st-Dibatalkan {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.6rem 0.8rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .info-janjian-box {
+      background: #f1f5f9;
+      border-left: 3px solid #6366f1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      margin-top: 0.35rem;
+    }
+  </style>
+</head>
+<body data-page="penjual">
+
+  <!-- Top Navbar Workspace Penjual -->
+  <header class="seller-navbar">
+    <div class="inner">
+      <div class="seller-brand">
+        <i>K</i>
+        <span>KampusMart</span>
+        <span class="seller-tag">Workspace Penjual</span>
+      </div>
+      <div class="seller-nav-actions">
+        <!-- Tombol "Lihat Katalog Utama" Sesuai Spesifikasi -->
+        <a href="index.html" class="btn-katalog" title="Buka katalog publik">
+          <svg viewBox="0 0 24 24" style="width: 17px; height: 17px; stroke-width: 2;"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M5 21V12M19 21V12M3 21h18"/></svg>
+          Lihat Katalog Utama
+        </a>
+        <button onclick="keluarWorkspace()" class="btn-katalog" style="color: #ef4444; border-color: #fecaca;" title="Keluar dari akun">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Workspace Grid: Sidebar + Main Content -->
+  <div class="workspace-wrap">
+    
+    <!-- Sidebar Workspace -->
+    <aside class="seller-sidebar">
+      <div class="store-badge-card">
+        <span class="bdg ok" id="badgeVerif">Memuat status...</span>
+        <h2 id="sideNamaToko">Memuat Toko...</h2>
+        <small id="sideInfoToko">Mitra Resmi KampusMart</small>
+      </div>
+
+      <nav class="side-menu">
+        <button class="side-item active" onclick="switchWorkspaceTab('ringkasan')">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Ringkasan Toko
+        </button>
+        <button class="side-item" onclick="switchWorkspaceTab('produk')">
+          <svg viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          Kelola Produk
+        </button>
+        <button class="side-item" onclick="switchWorkspaceTab('pesanan')">
+          <svg viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14h6"/><path d="M9 18h6"/><path d="M9 10h6"/></svg>
+          Pesanan & Jadwal COD
+        </button>
+        <button class="side-item" onclick="switchWorkspaceTab('keuangan')">
+          <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          Catatan Keuangan
+        </button>
+        <button class="side-item" onclick="switchWorkspaceTab('ulasan')">
+          <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></svg>
+          Ulasan & Rating
+        </button>
+        <button class="side-item" onclick="switchWorkspaceTab('pengaturan')">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Pengaturan Toko
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="workspace-main">
+
+      <!-- TAB 1: RINGKASAN TOKO -->
+      <section id="sec-ringkasan" class="tab-section active">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <small>Total Produk Aktif</small>
+            <strong id="ringkasanProduk">0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Menunggu Konfirmasi</small>
+            <strong id="ringkasanKonfirmasi" style="color: #d97706;">0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Pesanan Siap Diambil</small>
+            <strong id="ringkasanSiap" style="color: #4f46e5;">0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Total Pemasukan Bersih</small>
+            <strong id="ringkasanPemasukan" style="color: #10b981;">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Profil & Titik Stand Organisasi</h2>
+              <small>Data toko dan penanggung jawab yang tampil di halaman katalog mahasiswa.</small>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; font-size: 0.9rem;">
+            <div>
+              <span style="color: #64748b; font-size: 0.8rem; font-weight: 600;">Nama Toko / Ormawa:</span>
+              <p><b id="pNamaToko">-</b></p>
+            </div>
+            <div>
+              <span style="color: #64748b; font-size: 0.8rem; font-weight: 600;">Penanggung Jawab:</span>
+              <p><b id="pPJ">-</b></p>
+            </div>
+            <div>
+              <span style="color: #64748b; font-size: 0.8rem; font-weight: 600;">Kontak WhatsApp:</span>
+              <p><b id="pKontak">-</b></p>
+            </div>
+            <div>
+              <span style="color: #64748b; font-size: 0.8rem; font-weight: 600;">Lokasi Stand / Sekretariat:</span>
+              <p><b id="pLokasi">-</b></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 style="margin-bottom: 0.5rem;">Alur 4 Tahap Transaksi COD Kampus</h3>
+          <p style="color: #64748b; font-size: 0.88rem; margin-bottom: 1rem;">
+            Sistem serah terima terstruktur untuk memastikan keamanan dan kelancaran transaksi di area kampus:
+          </p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; font-size: 0.85rem;">
+            <div style="background: #f8fafc; border-left: 3px solid #f59e0b; padding: 0.75rem; border-radius: 6px;">
+              <b>1. Menunggu Konfirmasi</b>
+              <p style="color: #64748b; margin-top: 4px;">Penjual meninjau jadwal COD & memverifikasi bukti bayar transfer (jika QRIS).</p>
+            </div>
+            <div style="background: #f8fafc; border-left: 3px solid #6366f1; padding: 0.75rem; border-radius: 6px;">
+              <b>2. Diproses</b>
+              <p style="color: #64748b; margin-top: 4px;">Barang dan pesanan disiapkan sesuai stok dan estimasi waktu yang disepakati.</p>
+            </div>
+            <div style="background: #f8fafc; border-left: 3px solid #06b6d4; padding: 0.75rem; border-radius: 6px;">
+              <b>3. Siap Diambil</b>
+              <p style="color: #64748b; margin-top: 4px;">Penjual standby di titik temu kampus; pembeli klik "Pesanan Sudah Diterima".</p>
+            </div>
+            <div style="background: #f8fafc; border-left: 3px solid #10b981; padding: 0.75rem; border-radius: 6px;">
+              <b>4. Selesai</b>
+              <p style="color: #64748b; margin-top: 4px;">Otomatis masuk ke catatan keuangan penjual & membuka form ulasan pembeli.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KELOLA PRODUK -->
+      <section id="sec-produk" class="tab-section">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Katalog Produk Toko</h2>
+              <small id="countProdukLabel">Memuat produk...</small>
+            </div>
+            <button class="btn s" onclick="bukaModalProduk()">+ Tambah Produk Baru</button>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Produk</th>
+                  <th>Kategori</th>
+                  <th>Titik COD</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tProdukBody">
+                <tr><td colspan="8" style="text-align:center;">Memuat data produk...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PESANAN MASUK & JADWAL COD -->
+      <section id="sec-pesanan" class="tab-section">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Pesanan Masuk & Jadwal Serah Terima COD</h2>
+              <small>Kelola tahapan pesanan dari konfirmasi, penyiapan barang, hingga serah terima di titik kumpul.</small>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Kode Order</th>
+                  <th>Waktu</th>
+                  <th>Pembeli</th>
+                  <th>Janjian Serah Terima Kampus</th>
+                  <th>Item</th>
+                  <th>Total & Metode</th>
+                  <th>Status</th>
+                  <th>Aksi Penjual</th>
+                </tr>
+              </thead>
+              <tbody id="tPesananBody">
+                <tr><td colspan="8" style="text-align:center;">Memuat pesanan masuk...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CATATAN KEUANGAN -->
+      <section id="sec-keuangan" class="tab-section">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <small>Total Pemasukan Bersih</small>
+            <strong id="finPemasukan" style="color: #10b981;">Rp 0</strong>
+          </div>
+          <div class="stat-box">
+            <small>Pesanan Tuntas Selesai</small>
+            <strong id="finSelesaiCount">0 Pesanan</strong>
+          </div>
+          <div class="stat-box">
+            <small>Sistem Pembukuan</small>
+            <strong style="color: #6366f1; font-size: 1.25rem;">Real-Time Otomatis</strong>
+          </div>
+        </div>
+
+        <div class="panel-card" style="margin-bottom:1rem;">
+          <div class="panel-header">
+            <div>
+              <h2>Catat Keuangan Manual</h2>
+              <small>Untuk pengeluaran (modal, bahan, ongkos) atau pemasukan di luar pesanan KampusMart.</small>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem;align-items:end;padding:0 1rem 1rem;">
+            <label style="font-size:.8rem;font-weight:600;">Jenis
+              <select id="finTipe" style="width:100%;padding:.5rem;border:1px solid #cbd5e1;border-radius:8px;">
+                <option value="Pengeluaran">Pengeluaran</option>
+                <option value="Pemasukan">Pemasukan</option>
+              </select>
+            </label>
+            <label style="font-size:.8rem;font-weight:600;">Nominal (Rp)
+              <input id="finNominal" type="number" min="1" placeholder="25000" style="width:100%;padding:.5rem;border:1px solid #cbd5e1;border-radius:8px;">
+            </label>
+            <label style="font-size:.8rem;font-weight:600;grid-column:span 2;">Keterangan
+              <input id="finKet" type="text" maxlength="255" placeholder="Contoh: Beli plastik kemasan" style="width:100%;padding:.5rem;border:1px solid #cbd5e1;border-radius:8px;">
+            </label>
+            <button class="btn s" onclick="simpanCatatanManual()">Simpan Catatan</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Mutasi Keuangan Toko</h2>
+              <small>Pemasukan pesanan dicatat otomatis saat penjual menandai pesanan "Selesai". Catatan manual ditandai "Manual".</small>
+            </div>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tanggal</th>
+                  <th>Kode Order</th>
+                  <th>Tipe</th>
+                  <th>Keterangan</th>
+                  <th>Nominal</th>
+                </tr>
+              </thead>
+              <tbody id="tKeuanganBody">
+                <tr><td colspan="6" style="text-align:center;">Memuat mutasi keuangan...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: ULASAN & RATING PRODUK -->
+      <section id="sec-ulasan" class="tab-section">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <small>Rata-rata Rating Toko</small>
+            <strong id="ulasanAvgRating" style="color: #f59e0b;">0.0 / 5.0 ★</strong>
+          </div>
+          <div class="stat-box">
+            <small>Total Ulasan Pembeli</small>
+            <strong id="ulasanTotalCount">0 Ulasan</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Ulasan & Rating Produk</h2>
+              <small>Kumpulan ulasan pembeli yang masuk untuk seluruh produk di tokomu.</small>
+            </div>
+          </div>
+          <div id="ulasanListContainer" style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <p style="text-align:center; color:#64748b; padding:1.5rem;">Memuat ulasan produk...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: PENGATURAN TOKO -->
+      <section id="sec-pengaturan" class="tab-section">
+        <form id="formPengaturanToko" onsubmit="simpanPengaturanToko(event)">
+          <!-- 1. Metode Pembayaran Non-Tunai Toko -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Metode Pembayaran Non-Tunai Toko</h2>
+                <small>Rekening bank, E-Wallet, dan QRIS ini akan tampil kepada pembeli saat memilih Transfer / QRIS di halaman checkout.</small>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="setBank">Nama Bank / E-Wallet</label>
+                <input type="text" id="setBank" placeholder="Contoh: BCA, Mandiri, DANA, GoPay, SeaBank">
+              </div>
+              <div class="form-group">
+                <label for="setRek">Nomor Rekening / No. HP E-Wallet</label>
+                <input type="text" id="setRek" placeholder="Contoh: 8830123456 atau 0812xxxx">
+              </div>
+              <div class="form-group">
+                <label for="setAtasNama">Atas Nama (Pemilik Rekening)</label>
+                <input type="text" id="setAtasNama" placeholder="Contoh: BEM Fakultas Teknik">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 1.25rem;">
+              <label for="setQrisFile">Upload Gambar QRIS Toko (Opsional)</label>
+              <input type="file" id="setQrisFile" accept="image/*" onchange="previewQrisUpload(this)">
+              <small style="color:#64748b; margin-top:4px;">Format JPG, PNG, atau WEBP maksimal 3 MB. Disimpan ke folder <code>uploads/qris/</code>.</small>
+              <div id="qrisPreviewWrap" style="margin-top: 0.75rem; display: none;">
+                <p style="font-size:0.82rem; font-weight:600; color:#334155; margin-bottom:6px;">Preview QRIS Tersimpan:</p>
+                <img id="qrisPreviewImg" src="" alt="QRIS Toko" style="max-width: 220px; max-height: 260px; border-radius: 10px; border: 1px solid #cbd5e1; padding: 6px; background: #fff; display: block;">
+                <button type="button" class="btn o s" style="color:#ef4444; border-color:#fecaca; margin-top:8px;" onclick="hapusPreviewQris()">Hapus QRIS</button>
+                <input type="hidden" id="setHapusQris" value="0">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Pengaturan Titik & Jam COD Penjual -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>Pengaturan Titik & Jam COD Penjual</h2>
+                <small>Tentukan lokasi titik temu di kampus dan estimasi jam kamu bisa melakukan serah terima COD.</small>
+              </div>
+              <button type="button" class="btn o s" onclick="tambahBarisCod()">+ Tambah Titik & Jam</button>
+            </div>
+
+            <div id="codRowsContainer" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <!-- Baris dinamis COD diisi oleh JS -->
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+            <button type="submit" id="btnSimpanPengaturan" class="btn" style="padding: 10px 24px;">Simpan Pengaturan Toko</button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="modal"></div>
+  <div id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script>
+    let penjualUser = null;
+    let allOrders = [];
+
+    const rp = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+    function toast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m;
+      t.classList.add('on');
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => t.classList.remove('on'), 2200);
+    }
+
+    function modal(h) {
+      document.getElementById('modal').innerHTML = h
+        ? `<div class="ov" onclick="if(event.target==this)modal()"><div class="md">${h}</div></div>`
+        : '';
+    }
+
+    function switchWorkspaceTab(tabId) {
+      document.querySelectorAll('.side-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-section').forEach(c => c.classList.remove('active'));
+      
+      const activeBtn = [...document.querySelectorAll('.side-item')].find(b => b.getAttribute('onclick').includes(tabId));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const target = document.getElementById('sec-' + tabId);
+      if (target) target.classList.add('active');
+    }
+
+    async function keluarWorkspace() {
+      if (confirm('Keluar dari Workspace Penjual?')) {
+        await API.logout();
+        location.href = 'masuk.html';
+      }
+    }
+
+    async function initDashboard() {
+      penjualUser = await API.session();
+      if (!penjualUser || (penjualUser.role !== 'penjual' && penjualUser.role !== 'admin')) {
+        alert('Halaman ini khusus untuk akun Penjual KampusMart.');
+        location.href = 'masuk.html';
+        return;
+      }
+
+      document.getElementById('sideNamaToko').textContent = penjualUser.nama_toko || penjualUser.nama;
+      document.getElementById('sideInfoToko').textContent = penjualUser.info || 'Toko Mitra Resmi Kampus';
+      const bv = document.getElementById('badgeVerif');
+      if (+penjualUser.is_verified === 1) {
+        bv.className = 'bdg ok'; bv.textContent = 'Toko Terverifikasi';
+      } else {
+        bv.className = 'bdg wn'; bv.textContent = 'Menunggu Verifikasi Admin';
+        toast('Toko Anda belum diverifikasi admin. Produk belum tampil dan pesanan belum bisa diterima.');
+      }
+
+      document.getElementById('pNamaToko').textContent = penjualUser.nama_toko || penjualUser.nama;
+      document.getElementById('pPJ').textContent = penjualUser.nama || '-';
+      document.getElementById('pKontak').textContent = penjualUser.kontak || '0812-3456-7890 (Toko)';
+      document.getElementById('pLokasi').textContent = penjualUser.lokasi || 'Sekretariat Gedung PKM Kampus';
+
+      await loadProduk();
+      await loadPesanan();
+      await loadKeuangan();
+      await loadUlasan();
+      await loadPengaturanToko();
+      updateRingkasanStats();
+    }
+
+    async function loadUlasan() {
+      const data = await API.sellerReviews();
+      const avg = data.avg_rating ? Number(data.avg_rating).toFixed(1) : '0.0';
+      const total = data.total_reviews || 0;
+      document.getElementById('ulasanAvgRating').textContent = `${avg} / 5.0 ★`;
+      document.getElementById('ulasanTotalCount').textContent = `${total} Ulasan`;
+
+      const box = document.getElementById('ulasanListContainer');
+      box.innerHTML = '';
+      if (!data.reviews || !data.reviews.length) {
+        box.innerHTML = '<div style="text-align:center; color:#64748b; padding:2rem; background:#f8fafc; border-radius:10px;">Belum ada ulasan pembeli untuk produkmu.</div>';
+        return;
+      }
+
+      box.innerHTML = data.reviews.map(r => {
+        const thumb = r.gambar_produk
+          ? `<img src="${esc(r.gambar_produk)}" alt="${esc(r.nama_produk)}" style="width:52px;height:52px;object-fit:cover;border-radius:10px;border:1px solid #e2e8f0;" onerror="this.outerHTML='<div style=\\'width:52px;height:52px;display:grid;place-items:center;background:#f1f5f9;border-radius:10px;font-size:24px;\\'>${r.emoji}</div>'">`
+          : `<div style="width:52px;height:52px;display:grid;place-items:center;background:#f1f5f9;border-radius:10px;font-size:24px;">${r.emoji}</div>`;
+        return `
+          <div style="display:flex; gap:1rem; padding:1rem; border:1px solid #e2e8f0; border-radius:12px; background:#fff; align-items:flex-start;">
+            ${thumb}
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                <div>
+                  <strong style="color:#0f172a;">${esc(r.nama_produk)}</strong>
+                  <div style="font-size:0.82rem; color:#64748b; margin-top:2px;">Oleh <b>${esc(r.pembeli_nama)}</b> • ${esc(r.tanggal)}</div>
+                </div>
+                <span style="color:#f59e0b; font-weight:800; font-size:0.95rem;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)} (${r.rating}.0)</span>
+              </div>
+              <p style="margin:0.6rem 0 0; color:#334155; font-size:0.9rem; line-height:1.45;">"${esc(r.teks)}"</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function loadPengaturanToko() {
+      const s = await API.sellerSettings(penjualUser.seller_id);
+      if (!s) return;
+      document.getElementById('setBank').value = s.nama_bank || '';
+      document.getElementById('setRek').value = s.no_rekening || '';
+      document.getElementById('setAtasNama').value = s.atas_nama || '';
+      document.getElementById('setHapusQris').value = '0';
+
+      if (s.qris_image) {
+        document.getElementById('qrisPreviewImg').src = s.qris_image;
+        document.getElementById('qrisPreviewWrap').style.display = 'block';
+      } else {
+        document.getElementById('qrisPreviewWrap').style.display = 'none';
+      }
+
+      const container = document.getElementById('codRowsContainer');
+      container.innerHTML = '';
+      if (s.opsi_cod && s.opsi_cod.length) {
+        s.opsi_cod.forEach(item => {
+          let jm = item.jam_mulai || '';
+          let js = item.jam_selesai || '';
+          if ((!jm || !js) && item.jam) {
+            const m = String(item.jam).match(/(\d{1,2})[:.](\d{2})\s*[–-]\s*(\d{1,2})[:.](\d{2})/);
+            if (m) {
+              jm = `${m[1].padStart(2, '0')}:${m[2]}`;
+              js = `${m[3].padStart(2, '0')}:${m[4]}`;
+            }
+          }
+          tambahBarisCod(item.titik, jm || '10:00', js || '12:00');
+        });
+      } else {
+        tambahBarisCod('Lobi Gedung Kuliah Bersama (Gedung A)', '12:00', '14:00');
+      }
+    }
+
+    function tambahBarisCod(titik = '', jamMulai = '10:00', jamSelesai = '12:00') {
+      const container = document.getElementById('codRowsContainer');
+      const row = document.createElement('div');
+      row.className = 'cod-row';
+      row.style.cssText = 'display: grid; grid-template-columns: 1.5fr 0.8fr 0.8fr auto; gap: 0.75rem; align-items: end; background: #f8fafc; padding: 0.85rem; border-radius: 8px; border: 1px solid #e2e8f0;';
+      row.innerHTML = `
+        <div class="form-group">
+          <label>Lokasi Titik Temu Kampus</label>
+          <input type="text" class="cod-titik" value="${esc(titik)}" placeholder="Contoh: Lobi Gedung A / Kantin Pusat" required>
+        </div>
+        <div class="form-group">
+          <label>Jam Mulai</label>
+          <input type="time" class="cod-mulai" value="${esc(jamMulai)}" required>
+        </div>
+        <div class="form-group">
+          <label>Jam Selesai</label>
+          <input type="time" class="cod-selesai" value="${esc(jamSelesai)}" required>
+        </div>
+        <button type="button" class="btn o s" style="color:#ef4444; border-color:#fecaca; height: 38px;" onclick="this.parentElement.remove()">Hapus</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function previewQrisUpload(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById('qrisPreviewImg').src = e.target.result;
+          document.getElementById('qrisPreviewWrap').style.display = 'block';
+          document.getElementById('setHapusQris').value = '0';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function hapusPreviewQris() {
+      document.getElementById('setQrisFile').value = '';
+      document.getElementById('qrisPreviewImg').src = '';
+      document.getElementById('qrisPreviewWrap').style.display = 'none';
+      document.getElementById('setHapusQris').value = '1';
+    }
+
+    async function simpanPengaturanToko(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpanPengaturan');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      const opsiCod = [];
+      document.querySelectorAll('#codRowsContainer .cod-row').forEach(row => {
+        const titik = row.querySelector('.cod-titik').value.trim();
+        const jamMulai = row.querySelector('.cod-mulai').value.trim();
+        const jamSelesai = row.querySelector('.cod-selesai').value.trim();
+        if (titik && jamMulai && jamSelesai) {
+          opsiCod.push({
+            titik,
+            jam_mulai: jamMulai,
+            jam_selesai: jamSelesai,
+            jam: `${jamMulai}–${jamSelesai} WIB`,
+          });
+        }
+      });
+
+      const fd = new FormData();
+      fd.append('nama_bank', document.getElementById('setBank').value.trim());
+      fd.append('no_rekening', document.getElementById('setRek').value.trim());
+      fd.append('atas_nama', document.getElementById('setAtasNama').value.trim());
+      fd.append('opsi_cod', JSON.stringify(opsiCod));
+      fd.append('hapus_qris', document.getElementById('setHapusQris').value);
+
+      const qrisFile = document.getElementById('setQrisFile').files[0];
+      if (qrisFile) {
+        fd.append('qris_image', qrisFile);
+      }
+
+      const res = await API.saveSellerSettings(fd);
+      btn.disabled = false;
+      btn.textContent = 'Simpan Pengaturan Toko';
+
+      if (res.ok) {
+        toast('Pengaturan toko berhasil disimpan!');
+        await loadPengaturanToko();
+      } else {
+        alert(res.msg || 'Gagal menyimpan pengaturan toko');
+      }
+    }
+
+    function updateRingkasanStats() {
+      const pendingKonfirmasi = allOrders.filter(o => o.status === 'Menunggu Konfirmasi' || o.status === 'Menunggu Verifikasi Bayar').length;
+      const siapDiambil = allOrders.filter(o => o.status === 'Siap Diambil').length;
+      document.getElementById('ringkasanKonfirmasi').textContent = pendingKonfirmasi + ' Pesanan';
+      document.getElementById('ringkasanSiap').textContent = siapDiambil + ' Pesanan';
+    }
+
+    async function loadProduk() {
+      const list = await API.produk({ seller_id: penjualUser.seller_id, all: 1 });
+      document.getElementById('countProdukLabel').textContent = list.length + ' Produk Terdaftar di Katalog';
+      document.getElementById('ringkasanProduk').textContent = list.length + ' Item';
+
+      const tb = document.getElementById('tProdukBody');
+      tb.innerHTML = '';
+      if (!list.length) {
+        tb.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 2rem;">Belum ada produk. Tambahkan produk pertamamu!</td></tr>';
+        return;
+      }
+      tb.innerHTML = list.map(p => {
+        const thumb = p.gambar_produk
+          ? `<img src="${esc(p.gambar_produk)}" alt="${esc(p.nama)}" style="width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;flex-shrink:0;" onerror="this.outerHTML='<span style=\\'width:44px;height:44px;display:grid;place-items:center;background:#f1f5f9;border-radius:8px;font-size:20px;flex-shrink:0;\\'>${p.emoji}</span>'">`
+          : `<span style="width:44px;height:44px;display:grid;place-items:center;background:#f1f5f9;border-radius:8px;font-size:20px;flex-shrink:0;">${p.emoji}</span>`;
+        return `
+        <tr>
+          <td>#${p.id}</td>
+          <td>
+            <div style="display:flex;align-items:center;gap:10px;">
+              ${thumb}
+              <div>
+                <strong>${esc(p.nama)}</strong><br>
+                <small style="color:#64748b;">${esc(p.sub || '')}</small>
+              </div>
+            </div>
+          </td>
+          <td><span class="tg pu">${p.kat}</span></td>
+          <td>${esc(p.titik)}</td>
+          <td><b>${rp(p.harga)}</b></td>
+          <td>${p.stok} pcs</td>
+          <td><span class="bdg ${p.katalog ? 'ok' : 'wn'}">${p.katalog ? 'Tampil' : 'Draft'}</span></td>
+          <td>
+            <button class="btn o s" onclick="editProduk(${p.id})">Edit</button>
+            <button class="btn o s" style="color:#ef4444;" onclick="hapusProduk(${p.id}, '${esc(p.nama)}')">Hapus</button>
+          </td>
+        </tr>
+      `;}).join('');
+    }
+
+    async function loadPesanan() {
+      allOrders = await API.orders();
+      const tb = document.getElementById('tPesananBody');
+      tb.innerHTML = '';
+      if (!allOrders.length) {
+        tb.innerHTML = '<tr><td colspan="8" style="text-align:center; padding: 2rem;">Belum ada pesanan masuk.</td></tr>';
+        return;
+      }
+
+      tb.innerHTML = allOrders.map(o => {
+        const safeStatus = o.status.replace(/\s+/g, '-');
+        const itemsText = o.items.map(i => `• ${esc(i.nama)} (×${i.qty})`).join('<br>');
+        
+        let aksiPenjual = '';
+        if (o.status === 'Menunggu Konfirmasi' || o.status === 'Menunggu Verifikasi Bayar') {
+          aksiPenjual = `<button class="btn s" style="background:#f59e0b;" onclick="ubahStatusOrder('${o.id}', 'Diproses', this)">Konfirmasi & Proses</button>
+            <button class="btn o s" style="color:#ef4444;margin-top:4px;" onclick="batalkanPesanan('${o.id}', this)">Tolak / Batalkan</button>`;
+        } else if (o.status === 'Diproses') {
+          aksiPenjual = `<button class="btn s" style="background:#4f46e5;" onclick="ubahStatusOrder('${o.id}', 'Siap Diambil', this)">Barang Siap Diambil</button>
+            <button class="btn o s" style="color:#ef4444;margin-top:4px;" onclick="batalkanPesanan('${o.id}', this)">Batalkan</button>`;
+        } else if (o.status === 'Siap Diambil') {
+          aksiPenjual = `<button class="btn s" style="background:#10b981;" onclick="ubahStatusOrder('${o.id}', 'Selesai', this)">Selesaikan Pesanan</button>
+            <button class="btn o s" style="color:#ef4444;margin-top:4px;" onclick="batalkanPesanan('${o.id}', this)">Batalkan (pembeli tidak datang)</button>`;
+        } else if (o.status === 'Selesai') {
+          aksiPenjual = `<span style="color:#10b981; font-weight:700;">✓ Tuntas Selesai</span>`;
+        } else {
+          aksiPenjual = `<small style="color:#64748b;">${o.status}</small>`;
+        }
+
+        const buktiBayarBtn = o.bukti_bayar 
+          ? `<br><button class="btn o s" style="font-size:11px; margin-top:4px;" onclick="lihatBuktiBayar('${esc(o.bukti_bayar)}', '${o.id}')">Lihat Bukti Bayar</button>`
+          : '';
+
+        return `
+          <tr>
+            <td><strong>${o.id}</strong></td>
+            <td><small>${o.waktu}</small></td>
+            <td><b>${esc(o.pembeli_nama || 'Mahasiswa')}</b></td>
+            <td>
+              <b>${esc(o.titik)}</b>
+              <div class="info-janjian-box">
+                <span>🕒 <b>Jam:</b> ${esc(o.jadwal)}</span>
+                ${o.catatan_janjian ? `<br><span>💬 <b>Catatan:</b> "${esc(o.catatan_janjian)}"</span>` : ''}
+              </div>
+            </td>
+            <td><small>${itemsText}</small></td>
+            <td>
+              <b>${rp(o.total)}</b>
+              <br><small style="color:#64748b;">${esc(o.metode)}</small>
+              ${buktiBayarBtn}
+            </td>
+            <td><span class="st-badge st-${safeStatus}">${o.status}</span></td>
+            <td>${aksiPenjual}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function lihatBuktiBayar(path, orderId) {
+      const isImg = /\.(jpg|jpeg|png|webp|gif)$/i.test(path);
+      const previewHtml = isImg && path.includes('/')
+        ? `<img src="${esc(path)}" alt="Bukti Pembayaran ${orderId}" style="max-width:100%; max-height:360px; border-radius:10px; border:1px solid #cbd5e1; display:block; margin: 0.75rem auto;">`
+        : `<div style="background:#f8fafc; padding:1.5rem; text-align:center; border:1px dashed #cbd5e1; border-radius:8px; margin:0.75rem 0;">✓ File Bukti: <b>${esc(path)}</b></div>`;
+      modal(`
+        <h3>Bukti Pembayaran ${esc(orderId)}</h3>
+        ${previewHtml}
+        <div style="text-align:right; margin-top:1rem;">
+          <button class="btn s" onclick="modal()">Tutup</button>
+        </div>
+      `);
+    }
+
+    async function loadKeuangan() {
+      const fin = await API.finance();
+      const selesaiOrders = allOrders.filter(o => o.status === 'Selesai');
+      const totalDariOrders = selesaiOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const totalPemasukan = Number(fin.total_pemasukan || 0);   // sumber kebenaran: catatan keuangan di database
+
+      document.getElementById('finPemasukan').textContent = rp(totalPemasukan);
+      document.getElementById('ringkasanPemasukan').textContent = rp(totalPemasukan);
+      document.getElementById('finSelesaiCount').textContent = selesaiOrders.length + ' Pesanan';
+
+      const tb = document.getElementById('tKeuanganBody');
+      if (!fin.transaksi || !fin.transaksi.length) {
+        tb.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 2rem;">Belum ada catatan mutasi keuangan.</td></tr>';
+        return;
+      }
+      tb.innerHTML = fin.transaksi.map(t => `
+        <tr>
+          <td>#${t.id}</td>
+          <td><small>${t.tanggal}</small></td>
+          <td><strong>${esc(t.order_code)}</strong></td>
+          <td><span class="bdg ${t.tipe === 'Pemasukan' ? 'ok' : 'wn'}">${esc(t.tipe)}</span></td>
+          <td>${esc(t.keterangan)}</td>
+          <td><b style="color:${t.tipe === 'Pemasukan' ? '#10b981' : '#ef4444'};">${t.tipe === 'Pemasukan' ? '+' : '−'} ${rp(t.nominal)}</b></td>
+        </tr>
+      `).join('');
+    }
+
+    async function simpanCatatanManual() {
+      const tipe = document.getElementById('finTipe').value;
+      const nominal = parseInt(document.getElementById('finNominal').value, 10);
+      const ket = document.getElementById('finKet').value.trim();
+      if (!nominal || nominal <= 0 || !ket) { alert('Isi nominal dan keterangan dengan benar.'); return; }
+      const res = await API.financeAdd(tipe, nominal, ket);
+      if (!res.ok) { alert(res.msg || 'Gagal menyimpan catatan'); return; }
+      document.getElementById('finNominal').value = '';
+      document.getElementById('finKet').value = '';
+      toast('Catatan keuangan tersimpan');
+      await loadKeuangan();
+    }
+
+    async function batalkanPesanan(id, btn = null) {
+      const alasan = prompt(`Alasan membatalkan pesanan ${id}? (wajib diisi)`);
+      if (!alasan || !alasan.trim()) return;
+      if (btn) { btn.disabled = true; btn.textContent = 'Memproses...'; }
+      try {
+        const res = await API.orderStatus(id, 'Dibatalkan', alasan.trim());
+        if (res.ok) {
+          toast(`Pesanan ${id} dibatalkan, stok dikembalikan`);
+          await loadPesanan();
+          updateRingkasanStats();
+        } else {
+          alert(res.msg || 'Gagal membatalkan pesanan');
+          if (btn) { btn.disabled = false; btn.textContent = 'Batalkan'; }
+        }
+      } catch (e) {
+        if (btn) { btn.disabled = false; btn.textContent = 'Batalkan'; }
+      }
+    }
+
+    async function ubahStatusOrder(id, status, btn = null) {
+      if (!confirm(`Ubah status pesanan ${id} menjadi "${status}"?`)) return;
+      const origText = btn ? btn.textContent : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Memproses...';
+      }
+      try {
+        const res = await API.orderStatus(id, status);
+        if (res.ok) {
+          toast(`Status pesanan ${id} berhasil diubah ke ${status}`);
+          await loadPesanan();
+          await loadKeuangan();
+          updateRingkasanStats();
+        } else {
+          alert(res.msg || 'Gagal mengubah status pesanan');
+          if (btn) { btn.disabled = false; btn.textContent = origText; }
+        }
+      } catch (e) {
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
+      }
+    }
+
+    function previewProdukModalImg(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          document.getElementById('mGambarPreview').src = e.target.result;
+          document.getElementById('mGambarPreviewWrap').style.display = 'block';
+          document.getElementById('mHapusGambar').value = '0';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function bukaModalProduk(prod = null) {
+      const isEdit = !!prod;
+      const existingImg = isEdit && prod.gambar_produk ? prod.gambar_produk : '';
+      const h = `
+        <h3>${isEdit ? 'Edit Produk' : 'Tambah Produk Baru'}</h3>
+        <form onsubmit="simpanProduk(event, ${isEdit ? prod.id : 'null'})">
+          <div class="form-grid">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Nama Produk</label>
+              <input type="text" id="mNama" required value="${isEdit ? esc(prod.nama) : ''}" placeholder="Contoh: Kaos Dies Natalis 2026">
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Foto Produk (JPG, PNG, WEBP maks 5 MB)</label>
+              <input type="file" id="mGambar" accept="image/*" onchange="previewProdukModalImg(this)">
+              <input type="hidden" id="mHapusGambar" value="0">
+              <div id="mGambarPreviewWrap" style="margin-top: 8px; display: ${existingImg ? 'block' : 'none'};">
+                <img id="mGambarPreview" src="${esc(existingImg)}" alt="Preview Foto Produk" style="max-width: 140px; max-height: 140px; object-fit: cover; border-radius: 10px; border: 1px solid #cbd5e1; display: block;">
+                <button type="button" class="btn o s" style="color:#ef4444; margin-top:6px;" onclick="document.getElementById('mGambar').value='';document.getElementById('mGambarPreview').src='';document.getElementById('mGambarPreviewWrap').style.display='none';document.getElementById('mHapusGambar').value='1';">Hapus Foto</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Kategori</label>
+              <select id="mKat">
+                <option value="barang" ${isEdit && prod.kat==='barang'?'selected':''}>Barang & Merchandise</option>
+                <option value="makanan" ${isEdit && prod.kat==='makanan'?'selected':''}>Makanan & Minuman</option>
+                <option value="buku" ${isEdit && prod.kat==='buku'?'selected':''}>Buku & Diktat</option>
+                <option value="jasa" ${isEdit && prod.kat==='jasa'?'selected':''}>Jasa Mahasiswa</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Titik COD Kampus</label>
+              <select id="mTitik">
+                <option value="Lobi Gedung A" ${isEdit && prod.titik==='Lobi Gedung A'?'selected':''}>Lobi Gedung A</option>
+                <option value="Kantin Pusat" ${isEdit && prod.titik==='Kantin Pusat'?'selected':''}>Kantin Pusat</option>
+                <option value="Gedung PKM" ${isEdit && prod.titik==='Gedung PKM'?'selected':''}>Gedung PKM / Student Center</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Harga (Rp)</label>
+              <input type="number" id="mHarga" required value="${isEdit ? prod.harga : ''}" placeholder="25000">
+            </div>
+            <div class="form-group">
+              <label>Jumlah Stok</label>
+              <input type="number" id="mStok" required value="${isEdit ? prod.stok : '50'}" placeholder="50">
+            </div>
+            <div class="form-group">
+              <label>Ikon Fallback (Jika tanpa foto)</label>
+              <input type="text" id="mEmoji" value="${isEdit ? prod.emoji : '📦'}" placeholder="📦 atau 👕">
+            </div>
+            <div class="form-group">
+              <label>Badge / Flag (Opsional)</label>
+              <input type="text" id="mFlag" value="${isEdit ? (prod.flag || '') : ''}" placeholder="Contoh: Sisa 10 pcs">
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Keterangan Singkat / Sub-Judul</label>
+              <input type="text" id="mSub" value="${isEdit ? (prod.sub || '') : ''}" placeholder="Contoh: Katun Combed 30s Reaktif">
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.5rem;">
+            <button type="button" class="btn o s" onclick="modal()">Batal</button>
+            <button type="submit" id="btnSimpanProduk" class="btn s">${isEdit ? 'Simpan Perubahan' : 'Tambah Produk'}</button>
+          </div>
+        </form>
+      `;
+      modal(h);
+    }
+
+    async function editProduk(id) {
+      const p = await API.produkById(id);
+      if (p) bukaModalProduk(p);
+    }
+
+    async function simpanProduk(e, id) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpanProduk');
+      if (btn) { btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+
+      const fd = new FormData();
+      if (id) fd.append('id', id);
+      fd.append('nama', document.getElementById('mNama').value.trim());
+      fd.append('kat', document.getElementById('mKat').value);
+      fd.append('titik_cod', document.getElementById('mTitik').value);
+      fd.append('harga', document.getElementById('mHarga').value);
+      fd.append('stok', document.getElementById('mStok').value);
+      fd.append('emoji', document.getElementById('mEmoji').value || '📦');
+      fd.append('flag', document.getElementById('mFlag').value);
+      fd.append('sub', document.getElementById('mSub').value);
+      fd.append('katalog', '1');
+      fd.append('hapus_gambar', document.getElementById('mHapusGambar').value);
+
+      const fileInp = document.getElementById('mGambar');
+      if (fileInp && fileInp.files && fileInp.files[0]) {
+        fd.append('gambar_produk', fileInp.files[0]);
+      }
+
+      const res = await API.saveProduct(fd);
+      if (res.ok) {
+        modal();
+        toast(res.msg || 'Produk berhasil disimpan');
+        await loadProduk();
+      } else {
+        if (btn) { btn.disabled = false; btn.textContent = id ? 'Simpan Perubahan' : 'Tambah Produk'; }
+        alert(res.msg || 'Gagal menyimpan produk');
+      }
+    }
+
+    async function hapusProduk(id, nama) {
+      if (!confirm(`Yakin ingin menghapus produk "${nama}"?`)) return;
+      const res = await API.deleteProduct(id);
+      if (res.ok) {
+        toast('Produk berhasil dihapus');
+        await loadProduk();
+      } else {
+        alert(res.msg || 'Gagal menghapus produk');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await initDashboard();
+    });
+  </script>
+</body>
+</html>

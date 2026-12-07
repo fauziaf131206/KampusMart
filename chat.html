@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KampusMart – Chat dengan Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      .chat-wrap { max-width: 720px; margin: 1.5rem auto; padding: 0 1rem; }
+      .chat-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; height: 70vh; min-height: 420px; }
+      .chat-head { padding: .9rem 1.1rem; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
+      .chat-head b { display: block; font-size: 1.05rem; }
+      .chat-head small { color: #64748b; }
+      .chat-list { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; background: #f1f5f9; }
+      .msg { max-width: 78%; padding: .55rem .8rem; border-radius: 12px; font-size: .92rem; line-height: 1.4; white-space: pre-wrap; word-break: break-word; }
+      .msg small { display: block; margin-top: 3px; font-size: .68rem; opacity: .65; }
+      .msg.me { align-self: flex-end; background: #6366f1; color: #fff; border-bottom-right-radius: 3px; }
+      .msg.adm { align-self: flex-start; background: #fff; border: 1px solid #e2e8f0; border-bottom-left-radius: 3px; }
+      .chat-empty { margin: auto; color: #94a3b8; text-align: center; font-size: .9rem; }
+      .chat-form { display: flex; gap: .5rem; padding: .75rem; border-top: 1px solid #e2e8f0; background: #fff; }
+      .chat-form textarea { flex: 1; resize: none; border: 1px solid #cbd5e1; border-radius: 10px; padding: .55rem .7rem; font: inherit; }
+    </style>
+  </head>
+  <body data-page="chat">
+    <header id="hdr"></header>
+    <main class="chat-wrap">
+      <div class="chat-box">
+        <div class="chat-head">
+          <b>Chat dengan Admin KampusMart</b>
+          <small>Tanya soal pesanan, penjual, atau laporkan masalah. Admin membalas pada jam kerja.</small>
+        </div>
+        <div class="chat-list" id="chatList"><div class="chat-empty">Memuat percakapan...</div></div>
+        <div class="chat-form">
+          <textarea id="chatInput" rows="2" maxlength="1000" placeholder="Tulis pesan untuk admin..."></textarea>
+          <button class="btn s" id="chatSendBtn" onclick="kirim()">Kirim</button>
+        </div>
+      </div>
+    </main>
+    <footer id="ftr"></footer>
+    <div id="toast" role="status"></div>
+    <div id="modal"></div>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+      let lastId = 0;
+      let rendered = false;
+
+      function fmt(t) {
+        const d = new Date(String(t).replace(' ', 'T'));
+        if (isNaN(d)) return t;
+        return d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      }
+
+      function addMessages(list) {
+        const box = document.getElementById('chatList');
+        if (!list.length) {
+          if (!rendered) box.innerHTML = '<div class="chat-empty">Belum ada pesan.<br>Mulai percakapan dengan admin di bawah.</div>';
+          rendered = true;
+          return;
+        }
+        if (!rendered || box.querySelector('.chat-empty')) box.innerHTML = '';
+        rendered = true;
+        const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 80;
+        list.forEach((m) => {
+          lastId = Math.max(lastId, m.id);
+          const div = document.createElement('div');
+          div.className = 'msg ' + (m.dari === 'pembeli' ? 'me' : 'adm');
+          const isi = document.createElement('span');
+          isi.textContent = m.pesan;               // textContent => aman dari XSS
+          const small = document.createElement('small');
+          small.textContent = (m.dari === 'admin' ? 'Admin • ' : '') + fmt(m.waktu);
+          div.appendChild(isi);
+          div.appendChild(small);
+          box.appendChild(div);
+        });
+        if (nearBottom || lastId === list[list.length - 1].id) box.scrollTop = box.scrollHeight;
+      }
+
+      async function poll() {
+        const list = await API.chatThread(lastId);
+        if (list) addMessages(list);
+      }
+
+      async function kirim() {
+        const inp = document.getElementById('chatInput');
+        const pesan = inp.value.trim();
+        if (!pesan) return;
+        const btn = document.getElementById('chatSendBtn');
+        btn.disabled = true;
+        const res = await API.chatSend(pesan);
+        btn.disabled = false;
+        if (!res.ok) { toast(res.msg || 'Gagal mengirim pesan'); return; }
+        inp.value = '';
+        await poll();
+      }
+
+      document.getElementById('chatInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); kirim(); }
+      });
+
+      (async () => {
+        const me = await API.session();
+        if (!me) { location.href = 'masuk.html'; return; }
+        if (me.role !== 'pembeli') { location.href = me.role === 'admin' ? 'admin.html' : 'penjual.html'; return; }
+        await poll();
+        setInterval(poll, 4000);
+      })();
+    </script>
+  </body>
+</html>
